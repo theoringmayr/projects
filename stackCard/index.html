@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Card Stack</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="tooltip">Just the tip</div>
+    <!-- Stacks -->
+    <section class="hero">
+      <div>
+        <p>
+          Hi, I'm Theo. A junior designer crafting products and brands with
+          curiosity, creativity and care.
+        </p>
+      </div>
+    </section>
+    <section>
+      <div class="item" data-tip="Explore project">
+        <div class="stack">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+        <p>
+          Exploring the powers of AI in brand design with myshrooms, a fictional
+          mushroom supplement brand
+        </p>
+      </div>
+    </section>
+    <section>
+      <div class="item" data-tip="Explore project">
+        <div class="stack">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+        <p>
+          Exploring the powers of AI in brand design with myshrooms, a fictional
+          mushroom supplement brand
+        </p>
+      </div>
+    </section>
+    <section>
+      <div class="item" data-tip="Explore project">
+        <div class="stack">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+        <p>
+          Exploring the powers of AI in brand design with myshrooms, a fictional
+          mushroom supplement brand
+        </p>
+      </div>
+    </section>
+    <script>
+      const tooltip = document.getElementById("tooltip");
+      const items = document.querySelectorAll(".item");
+
+      document.addEventListener("mousemove", (e) => {
+        tooltip.style.left = e.clientX + 12 + "px";
+        tooltip.style.top = e.clientY + 12 + "px";
+      });
+
+      //Hover
+      items.forEach((item) => {
+        item.addEventListener("mouseenter", () => {
+          tooltip.textContent = item.dataset.tip; // 👈 pulls from data-tip
+          tooltip.classList.add("active");
+        });
+        item.addEventListener("mouseleave", () =>
+          tooltip.classList.remove("active"),
+        );
+      });
+    </script>
+  </body>
+</html>
