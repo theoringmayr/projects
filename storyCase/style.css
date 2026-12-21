@@ -1,23 +1,33 @@
 
-        * {
+       @font-face {
+  font-family: 'Senti';
+    src: url('fonts/Sentient-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900; /* Range supported by the font [web:11] */
+
+  font-style: normal;
+  font-display: swap; /* Improves loading performance [web:3] */
+}
+
+       
+       * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
         
         body {
-            font-family: "Google Sans", Inter variable, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-family: Inter variable, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             line-height: 1.6;
           
         }
         
         .container {
-            max-width: 1080px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 80px 24px;
             display: flex;
             flex-direction: column;
-            gap: 6rem;
+            gap: 8rem;
         }
         
         .header {
@@ -30,9 +40,9 @@
         }
         
         h1 {
-            font-size: 5rem;
+            font-size: 4rem;
             line-height: 1;
-            font-weight: 600;
+            font-weight: 500;
             margin-bottom: 16px;
             letter-spacing: -0.03em;
             text-align: center;
@@ -59,18 +69,124 @@
             }
         }
 
-        nav{
+        header{
             position: sticky;
+            container-type: scroll-state;
             top: 0;
-            background: white;
             width: 100%;
             z-index: 100;
-            padding: 1.5rem;
+            isolation: isolate;
 
             a{
                 font-weight: 500;
                 letter-spacing: -0.02em;
+                font-size: 1.125rem;
             }
+            
+            ul{
+                list-style: none;
+                padding: 0;
+                display: flex;
+                gap: 1.5rem;
+            }
+        }
+    
+        header > div{
+            position: absolute;
+            z-index: -1;
+            border-radius: 1000px;
+            height: calc(100% - 2rem);
+            top: 1rem;
+            width: calc(100% - 2rem);
+            left: 1rem;
+            background: white;
+            border: 1px solid lightgray;
+            opacity: 0;
+            transition: all .3s ease;
+
+            @container scroll-state(stuck: top){
+                opacity: 1;
+            }
+
+        }
+
+        nav{
+           
+            width: 100%;
+            transition: padding .3s ease;
+            padding: 2.5rem;
+            
+            @container scroll-state(stuck: top){
+                padding: 2rem 3.5rem;
+                
+            }
+        }
+
+        nav > div{
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+             margin-inline: auto;
+             width: 100%;
+             transition: all .3s ease;
+             border: 2px solid transparent;
+
+        }
+
+        #logo{
+            font-weight: 500;
+            font-size: 1.25rem;
+        }
+
+        .btn{
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            position: relative;
+            isolation: isolate;
+        
+
+            .icon{
+                height: 2rem;
+                width: 2rem;
+                display: grid;
+                place-content: center;
+                background: #111;
+                color: white;
+                border-radius: 1000px;
+            }
+
+            &:after{
+                content: '';
+                position: absolute;
+                inset: 0;
+                width: 2rem;
+                height: 100%;
+                background: #111;
+                border-radius: 1000px;
+                z-index: -1;
+                transition: all .4s ease;
+            }
+        }
+
+
+        .button-text{
+            transition: all .4s ease;
+            color: #111;
+        }
+
+        .btn:hover{
+            color: white;
+
+            .button-text{
+                transform: translateX(-.75rem);
+                color: white;
+            }
+
+            &:after{
+                width: 100%;
+            }
+            
         }
         
         .section {
@@ -94,7 +210,8 @@
           
             text-transform: uppercase;
             border-radius: 4px;
-            border-radius: 1.5rem;
+            border-radius: 1rem;
+            font-family: Jetbrains Mono NL;
         }
         
         body .image-placeholder.hero {
@@ -105,22 +222,31 @@
             height: 400px;
         }
 
-        .image-placeholder:nth-of-type(1){
-            background: lavender;
-        }
+ 
+    .text-block{
+        font-size: 1.75rem;
+            line-height: 1.5;
+            max-width: 45ch;
+            margin-inline: auto;
+            display: grid;
+            gap: 1rem;
 
-    
+            h3{
+                font-size: 1.75rem;
+                font-weight: 600;
+            }
+    }
         
         .text {
-            font-size: 1.75rem;
-            line-height: 1.5;
-            max-width: 50ch;
-            margin-inline: auto;
+            
+  
             color: #2a2a2a;
-            text-indent: 2em;
-         
+            /* font-family: 'Senti'; */
+            font-weight: 400;
           
         }
+
+
 
         .griddy{
             display: grid;
@@ -236,7 +362,7 @@
   }
 
   .text{
-    font-size: 1.25rem;
+    font-size: 1.125rem;
   }
 
   .container{
