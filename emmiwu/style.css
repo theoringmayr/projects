@@ -1,0 +1,273 @@
+:root{
+    --mono: Google Sans Code, monospace, system-ui;
+    --padding: 1rem;
+
+    --main-columns: 1;
+    --project-columns: 1;
+
+    --neutral-1000: #000000;
+    --neutral-900: #1a1918;
+    --neutral-800: #333231;
+    --neutral-700: #4d4b49;
+    --neutral-600: #666462;
+    --neutral-500: #969490;
+    --neutral-400: #ccc9c4;
+    --neutral-300: #e3dfda;
+    --neutral-200: #f0ece6;
+    --neutral-100: #fffdfa;
+        --bg: #f9f8f6;
+    --ink: var(--neutral-900);
+    --text-body: var(--neutral-800);
+    --text-secondary: var(--neutral-700);
+    --muted: var(--neutral-600);
+    --subtle: var(--neutral-500);
+    --soft: var(--neutral-300);
+    --line: var(--neutral-200);
+    --accent: #f2511b;
+    --link-highlight: #fad8cd;
+    --garden: #121311;
+    --footer-ink: var(--neutral-400);
+    --footer-link: var(--neutral-500);
+   
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html{
+    font-family: Google Sans Flex, Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+body {
+  line-height: 1.25;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6{
+    font-weight: 500;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+#root, #__next {
+  isolation: isolate;
+}
+
+::selection{
+    background: var(--link-highlight);
+}
+
+
+
+
+nav{
+    height: 3.5rem;
+    padding: var(--padding);
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    width: 100%;
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid var(--neutral-200);
+    font-family: var(--mono);
+    z-index: 100;
+
+    & > div{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    a{
+        text-transform: uppercase;
+        font-size: .75rem;
+        font-weight: 400;
+        letter-spacing: .02em;
+        color: var(--neutral-600);
+
+    }
+
+    ul{
+        display: flex;
+        align-items: center;
+        gap: .875rem;
+    }
+
+    li a {
+        display: flex;
+        align-items: center;
+        gap: .25rem;
+    }
+
+    & li a::before{
+        content: '[ ]';
+    }
+
+}
+
+/* MAIN */
+
+
+main{
+    padding: var(--padding);
+}
+
+main > div {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+}
+
+/* ABOUT */
+
+.about > div {
+    display: flex;
+    flex-direction: column;
+    gap: 1lh;
+    max-width: 440px;
+    font-size: .875rem;
+    color: var(--text-body);
+    position: sticky;
+    top: 5rem;
+
+    a{
+        text-decoration: underline;
+    }
+
+    & a:hover{
+        color: blueviolet;
+        background: rgb(245, 235, 255);
+    }
+}
+
+/* PROJECTS */
+
+.projects{
+    display: grid;
+    grid-template-columns: repeat(var(--project-columns), 1fr);
+    gap: 1rem;
+    row-gap: 1.5rem;
+}
+
+.project{
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.project-caption{
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+.project-title{
+    font-size: .875rem;
+}
+
+.project-meta{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-transform: uppercase;
+    font-size: .75rem;
+    font-family: var(--mono);
+    color: var(--subtle);
+}
+
+.project-thumbnail{
+    aspect-ratio: 1;
+    background: var(--neutral-300);
+    width: 100%;
+}
+
+.project-view span{
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.project-view span::after{
+    content: '→';
+}
+
+footer{
+    padding: var(--padding);
+    background: #222;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    color: white;
+    min-height: 300px;
+
+    & > div{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (min-width: 560px){
+
+
+    :root{
+        --project-columns: 2;
+    }
+}
+
+@media (min-width: 768px){
+
+    :root{
+        --padding: 1.5rem;
+    }
+
+    main > div {
+    grid-template-columns: 220px 1fr;
+    gap: 1.5rem;
+}
+}
+
+
+@media (min-width: 1024px){
+
+    :root{
+        --project-columns: 3;
+        
+    }
+}
