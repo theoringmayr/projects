@@ -120,7 +120,7 @@ nav{
         line-height: 1.375;
 
         @media (max-width: 600px){
-        
+        font-size: 1.25rem;
         width: 100%;
     }
     }
