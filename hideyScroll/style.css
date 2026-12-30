@@ -1,0 +1,122 @@
+:root{
+    --background: rgb(33, 37, 41);
+    --border: #5c636a; 
+    --border-subtle: #3d434a;
+    --green: #90e1a5;
+}
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html{
+    font-family: Inter Variable, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: var(--background);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    container-type: scroll-state;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+#root, #__next {
+  isolation: isolate;
+}
+
+code{
+    background: var(--border-subtle);
+    padding: .25rem .5rem;
+    border-radius: 4px;
+}
+
+nav{
+    height: 4rem;
+    background: var(--background);
+    z-index: 100;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    border-bottom: 2px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 1.5rem;
+    transition: translate 300ms;
+
+    p{
+        line-height: 1;
+        font-size: .875rem;
+        color: #ced4da;
+    }
+
+    a{
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+
+    @container scroll-state(scrolled: bottom) {
+        translate: 0 -100%;
+    }
+}
+
+main{
+    min-height: 300vh;
+    padding: 1.5rem;
+}
+
+footer{
+    padding: 1.5rem;
+    border-top: 2px solid var(--border-subtle);
+    font-size: .875rem;
+    font-style: italic;
+    color: #ced4da;
+}
+
+h2{
+    margin-bottom: 1rem;
+    font-size: 2rem;
+    line-height: 1.125;
+}
+
+main{
+    p{
+        margin-bottom: 1em;
+        max-width: 60ch;
+        font-size: 1.25rem;
+    }
+
+    code{
+        font-size: 1.125rem;
+    }
+}

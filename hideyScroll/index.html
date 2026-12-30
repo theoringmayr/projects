@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidey Scroll</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="#">Hidey Scroll</a>
+        <p>Scroll down to hide · up to show</p>
+    </nav>
+    <main>
+        <h2>@container scroll-state(scrolled)</h2>
+        <p>Declare the root container <code>html { container-type: scroll-state; }</code> so any descendant can query the page’s latest scroll direction without JavaScript listeners.</p>
+
+        <p>This demo uses <code>scroll-state(scrolled)</code> container queries that respond to the most recent scrolling direction.</p>
+
+        <p>Inside the fixed header, wrap <code>translate: 0 -100% in @container scroll-state(scrolled: bottom)</code> so scrolling down hides the bar.</p>
+    </main>
+    <footer>
+        <p>Exploring modern CSS</p>
+    </footer>
+</body>
+</html>
